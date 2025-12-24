@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+body,
+html,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #02050a;
+}
+
+.app-container {
+  width: 100vw;
+  height: 100vh;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.85);
+  transition: opacity 1s ease;
+}
+
+.glass-card {
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  color: white;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.title-noel {
+  font-family: 'Dancing Script', cursive;
+  font-size: 4rem;
+  background: linear-gradient(to bottom, #fff, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 20px 0;
+}
+
+.btn-start {
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  background: #c41e3a;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-start:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(196, 30, 58, 0.6);
+}
+
+.title-container {
+  position: absolute;
+  top: 12%;
+  /* Vị trí dừng lại cuối cùng */
+  left: 50%;
+  transform: translateX(-50%);
+  zIndex: 50;
+  text-align: center;
+  width: 100%;
+  pointer-events: none;
+}
+
+.dropping-text {
+  color: white;
+  font-family: 'Dancing Script', cursive;
+  font-size: 4rem;
+  margin: 0;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.5);
+
+  /* Hiệu ứng rơi từ trên xuống */
+  animation: dropIn 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards,
+    glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes dropIn {
+  0% {
+    transform: translateY(-200px);
+    /* Bắt đầu từ ngoài màn hình trên */
+    opacity: 0;
+  }
+
+  60% {
+    transform: translateY(20px);
+    /* Rơi hơi quá đà một chút để tạo cảm giác thật */
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+    /* Dừng lại vị trí chuẩn */
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 20px #ffd700;
+  }
+
+  to {
+    text-shadow: 0 0 20px #fff, 0 0 30px #ff0000;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .title-noel,
+  .dropping-text {
+    font-size: 2.2rem !important;
+    /* Thu nhỏ tiêu đề */
+    top: 15% !important;
+  }
+
+  .glass-card {
+    padding: 20px;
+    width: 80%;
+  }
+
+  .btn-start {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+}
+
+/* Container chứa Ông già Noel và Tên */
+/* Container bay ngang màn hình */
+.santa-container {
+  position: fixed;
+  top: 10%; /* Độ cao bay */
+  left: -500px;
+  z-index: 80;
+  pointer-events: none;
+  animation: santaRun 25s linear infinite; /* 25 giây bay hết màn hình */
+  display: flex;
+  align-items: flex-end; /* Căn đáy để quà nằm trên xe */
+}
+
+/* Ảnh xe trượt và tuần lộc */
+.santa-img {
+  height: 200px; /* Chỉnh độ to nhỏ của xe ở đây */
+  width: auto;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+/* HỘP QUÀ CÓ TÊN NHI */
+.gift-box-nhi {
+  position: absolute;
+  /* Căn vị trí hộp quà nằm trên lưng xe (bạn có thể chỉnh lại top/left nếu chưa khớp) */
+  top: -15px; 
+  left: 30px; 
+  
+  /* Tạo hình hộp quà */
+  background-color: #d60000; /* Màu đỏ hộp quà */
+  border: 2px solid #ffd700; /* Viền vàng */
+  padding: 10px 20px;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+  
+  /* Chữ Nhi */
+  color: #fff;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  font-weight: bold;
+  white-space: nowrap;
+  
+  /* Hiệu ứng lắc lư cho hộp quà dễ thương */
+  animation: shakeGift 1s ease-in-out infinite alternate;
+}
+
+/* Tạo cái nơ trên hộp quà (trang trí thêm) */
+.gift-box-nhi::before {
+  content: '🎀';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+}
+
+/* Animation bay ngang */
+@keyframes santaRun {
+  0% { left: -500px; transform: translateY(0); }
+  25% { transform: translateY(15px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(-15px); }
+  100% { left: 100vw; transform: translateY(0); }
+}
+
+/* Animation hộp quà rung rinh */
+@keyframes shakeGift {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
